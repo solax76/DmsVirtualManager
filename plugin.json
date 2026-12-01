@@ -9,7 +9,7 @@
     "component": "./VirtWidget.qml",
     "icon": "computer",
     "settings": "./VirtSettings.qml",
-    "requires_dms": ">=1.2.0",
+    "requires_dms": ">=2.0.0",
     "permissions": [
         "settings_read",
         "settings_write",
