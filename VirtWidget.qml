@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -321,7 +322,7 @@ PluginComponent {
         return Theme.surfaceText;
     }
 
-    component VmIcon: DankIcon {
+    component VmIcon: DIcon {
         name: "computer"
         size: root.iconSize
         color: {
@@ -354,7 +355,7 @@ PluginComponent {
         color: (isCurrentItem || headerMouse.containsMouse) ? Theme.surfaceHover : "transparent"
         border.width: 0
 
-        DankIcon {
+        DIcon {
             id: vmIcon
             name: vmData?.hasSavedState && !vmData?.isActive ? "save" : "computer"
             size: Theme.iconSize
@@ -413,7 +414,7 @@ PluginComponent {
             anchors.rightMargin: Theme.spacingXS
             anchors.verticalCenter: parent.verticalCenter
 
-            DankIcon {
+            DIcon {
                 anchors.centerIn: parent
                 name: "star"
                 filled: vmData?.isFavorite ?? false
@@ -422,7 +423,7 @@ PluginComponent {
             }
         }
 
-        DankIcon {
+        DIcon {
             id: expandIcon
             name: isExpanded ? "expand_less" : "expand_more"
             size: Theme.iconSize
@@ -624,7 +625,7 @@ PluginComponent {
                         color: Theme.surfaceVariantText
                     }
 
-                    DankListView {
+                    DListView {
                         id: vmList
                         anchors.fill: parent
                         topMargin: 0
@@ -694,7 +695,7 @@ PluginComponent {
         radius: Theme.cornerRadius
         color: mouseArea.containsMouse ? Theme.surfaceHover : "transparent"
 
-        DankIcon {
+        DIcon {
             anchors.centerIn: parent
             name: iconName
             size: 18
@@ -739,7 +740,7 @@ PluginComponent {
             anchors.leftMargin: actionButton.leftIndent
             spacing: Theme.spacingM
 
-            DankIcon {
+            DIcon {
                 name: actionButton.awaitingConfirm ? "warning" : actionButton.icon
                 size: Theme.iconSize
                 color: actionButton.awaitingConfirm ? Theme.error : Theme.surfaceText
